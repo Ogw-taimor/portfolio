@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ahmed Abdellatif — Shopify Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07090f;
+  --surface:#0e1118;
+  --card:#131720;
+  --card2:#181e2b;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --a1:#3b82f6;
+  --a2:#8b5cf6;
+  --a3:#10b981;
+  --a4:#f59e0b;
+  --text:#dde1ec;
+  --muted:#6b7585;
+  --muted2:#8892a4;
+  --white:#ffffff;
+  --grad:linear-gradient(135deg,#3b82f6,#8b5cf6);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#1e2535;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--a1)}
+
+/* CURSOR GLOW */
+.cursor-glow{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.06),transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:left 0.6s ease,top 0.6s ease}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,9,15,0.8);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:var(--white);letter-spacing:-0.02em;text-decoration:none}
+.nav-logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:8px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.82rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:6px 14px;border-radius:8px;transition:all 0.2s}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,0.05)}
+.nav-hire{background:var(--a1)!important;color:var(--bg)!important;font-weight:700!important}
+.nav-hire:hover{background:#5b95f7!important;transform:translateY(-1px)}
+.nav-avail{display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--a3);font-weight:600;padding:5px 12px;border:1px solid rgba(16,185,129,0.2);border-radius:20px;background:rgba(16,185,129,0.06)}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--a3);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,0.4)}50%{opacity:.7;box-shadow:0 0 0 4px rgba(16,185,129,0)}}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 48px 80px;max-width:1280px;margin:0 auto;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--a1);margin-bottom:28px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(59,130,246,0.4))}
+.hero-eyebrow::before{width:32px;flex:none}
+
+h1.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3rem,5.5vw,5.5rem);line-height:.95;letter-spacing:-0.04em;color:var(--white);margin-bottom:20px}
+h1.hero-name em{font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.hero-title-pill{display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;color:var(--muted2);background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:100px;padding:6px 16px;margin-bottom:24px}
+.hero-desc{font-size:1.05rem;color:var(--muted2);line-height:1.75;max-width:500px;margin-bottom:40px;font-weight:300}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* STATS CARD on hero right */
+.hero-stats-block{background:var(--card);border:1px solid var(--border2);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:0}
+.hero-stat-row{padding:20px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.hero-stat-row:last-child{border-bottom:none;padding-bottom:0}
+.hero-stat-row:first-child{padding-top:0}
+.hsr-label{font-size:0.82rem;color:var(--muted);font-weight:500}
+.hsr-val{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;color:var(--white);letter-spacing:-0.03em;line-height:1}
+.hsr-val span{font-size:1.1rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hsr-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:8px;overflow:hidden}
+.hsr-bar-fill{height:100%;background:var(--grad);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s ease}
+.hsr-bar-fill.go{transform:scaleX(1)}
+.hero-badge-row{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.hbadge{font-size:0.72rem;font-weight:700;letter-spacing:0.06em;padding:5px 12px;border-radius:8px;text-transform:uppercase}
+.hbadge.b1{background:rgba(59,130,246,0.12);color:#60a5fa;border:1px solid rgba(59,130,246,0.2)}
+.hbadge.b2{background:rgba(139,92,246,0.12);color:#a78bfa;border:1px solid rgba(139,92,246,0.2)}
+.hbadge.b3{background:rgba(16,185,129,0.12);color:#34d399;border:1px solid rgba(16,185,129,0.2)}
+.hbadge.b4{background:rgba(245,158,11,0.12);color:#fbbf24;border:1px solid rgba(245,158,11,0.2)}
+
+/* BTNS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:10px;font-size:0.9rem;font-weight:700;text-decoration:none;transition:all 0.25s;border:none;cursor:pointer;letter-spacing:0.01em}
+.btn-primary{background:var(--a1);color:#07090f}
+.btn-primary:hover{background:#5b95f7;transform:translateY(-2px);box-shadow:0 8px 28px rgba(59,130,246,0.3)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.22);background:rgba(255,255,255,0.04);transform:translateY(-2px)}
+.btn-wa{background:rgba(37,211,102,0.12);color:#25d366;border:1px solid rgba(37,211,102,0.25);font-weight:700}
+.btn-wa:hover{background:rgba(37,211,102,0.2);transform:translateY(-2px)}
+
+/* SECTIONS */
+.section-wrap{max-width:1280px;margin:0 auto;padding:100px 48px;position:relative;z-index:1}
+.section-wrap.narrow{max-width:960px}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--a1);margin-bottom:14px}
+.sec-label::before{content:'';width:20px;height:2px;background:var(--a1);border-radius:2px}
+h2.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--white);letter-spacing:-0.03em;line-height:1.1;margin-bottom:12px}
+.sec-desc{color:var(--muted2);font-size:1rem;max-width:500px;line-height:1.7;margin-bottom:56px;font-weight:300}
+
+/* DIVIDER */
+.sec-divider{height:1px;background:var(--border);margin:0 48px}
+
+/* PROJECTS GRID */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.projects-grid{grid-template-columns:1fr}}
+
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all 0.35s ease;position:relative}
+.pcard:hover{transform:translateY(-8px);border-color:rgba(59,130,246,0.28);box-shadow:0 32px 64px rgba(0,0,0,0.5),0 0 0 1px rgba(59,130,246,0.12)}
+
+/* browser mockup */
+.pcard-preview{height:200px;background:var(--surface);position:relative;overflow:hidden}
+.pbrowser{position:absolute;inset:10px;background:#0b0f18;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.06)}
+.pbar{height:28px;background:#080b12;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.pdot{width:7px;height:7px;border-radius:50%}
+.pdot.r{background:#ff5f57}.pdot.y{background:#febc2e}.pdot.g{background:#28c840}
+.purl{flex:1;background:rgba(255,255,255,0.04);border-radius:3px;height:14px;margin:0 8px;display:flex;align-items:center;padding:0 6px;font-size:8px;color:rgba(255,255,255,0.25);overflow:hidden;white-space:nowrap;font-family:monospace}
+.pscreen{width:100%;height:calc(100% - 28px);display:flex;flex-direction:column;padding:10px;gap:5px}
+.ps-nav{height:14px;background:rgba(255,255,255,0.06);border-radius:3px}
+.ps-hero{flex:1;border-radius:6px;position:relative;overflow:hidden}
+.ps-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,0.3))}
+.ps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:44px}
+.ps-cell{background:rgba(255,255,255,0.05);border-radius:4px}
+
+.pcard-overlay{position:absolute;inset:0;background:rgba(5,7,14,0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity 0.3s;backdrop-filter:blur(6px)}
+.pcard:hover .pcard-overlay{opacity:1}
+.ov-btn{display:flex;align-items:center;gap:6px;background:var(--a1);color:#07090f;padding:9px 20px;border-radius:8px;font-weight:700;font-size:0.82rem;text-decoration:none;transform:translateY(10px);transition:transform 0.3s}
+.pcard:hover .ov-btn{transform:translateY(0)}
+.ov-tag{font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em}
+
+.pcard-body{padding:18px 20px 20px}
+.pcard-cat{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--a1);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.pcard-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white);margin-bottom:5px}
+.pcard-desc{font-size:0.8rem;color:var(--muted);line-height:1.55;margin-bottom:12px;font-weight:400}
+.pcard-chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:0.68rem;font-weight:600;letter-spacing:0.04em;padding:3px 9px;border-radius:5px;background:rgba(255,255,255,0.04);color:var(--muted2);border:1px solid var(--border)}
+
+/* color themes per store */
+.pt-pink .ps-hero{background:linear-gradient(135deg,#f9a8d4,#ec4899)}
+.pt-gold .ps-hero{background:linear-gradient(135deg,#fde68a,#d97706)}
+.pt-teal .ps-hero{background:linear-gradient(135deg,#6ee7b7,#059669)}
+.pt-purple .ps-hero{background:linear-gradient(135deg,#c4b5fd,#7c3aed)}
+.pt-sky .ps-hero{background:linear-gradient(135deg,#7dd3fc,#0284c7)}
+.pt-rose .ps-hero{background:linear-gradient(135deg,#fca5a5,#dc2626)}
+.pt-amber .ps-hero{background:linear-gradient(135deg,#fcd34d,#b45309)}
+.pt-emerald .ps-hero{background:linear-gradient(135deg,#6ee7b7,#047857)}
+.pt-indigo .ps-hero{background:linear-gradient(135deg,#a5b4fc,#4338ca)}
+.pt-orange .ps-hero{background:linear-gradient(135deg,#fdba74,#ea580c)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:768px){.skills-grid{grid-template-columns:1fr}}
+.sk-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all 0.3s;position:relative;overflow:hidden}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.sk-card:hover::before{transform:scaleX(1)}
+.sk-card:hover{transform:translateY(-4px);border-color:rgba(59,130,246,0.18)}
+.sk-icon{width:40px;height:40px;background:rgba(59,130,246,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px}
+.sk-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;color:var(--white);margin-bottom:5px}
+.sk-desc{font-size:0.8rem;color:var(--muted);line-height:1.5;margin-bottom:14px;font-weight:400}
+.sk-bar{height:3px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden}
+.sk-bar-fill{height:100%;background:var(--grad);border-radius:2px;transform:scaleX(0);transform-origin:left;animation:barGrow 1.4s ease forwards;animation-play-state:paused}
+.sk-bar-fill.go{animation-play-state:running}
+@keyframes barGrow{to{transform:scaleX(1)}}
+
+/* WHY ME */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:680px){.why-grid{grid-template-columns:1fr}}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start;transition:border-color 0.3s}
+.why-card:hover{border-color:var(--border2)}
+.why-icon-wrap{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.wi-blue{background:rgba(59,130,246,0.12)}
+.wi-purple{background:rgba(139,92,246,0.12)}
+.wi-green{background:rgba(16,185,129,0.12)}
+.wi-amber{background:rgba(245,158,11,0.12)}
+.why-text h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;color:var(--white);margin-bottom:5px}
+.why-text p{font-size:0.8rem;color:var(--muted);line-height:1.55;font-weight:400}
+
+/* TESTIMONIAL / FREELANCE BLURB */
+.fl-banner{background:var(--card2);border:1px solid var(--border2);border-radius:20px;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.fl-banner h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:var(--white);letter-spacing:-0.02em;margin-bottom:8px}
+.fl-banner p{color:var(--muted2);font-size:0.92rem;line-height:1.65;max-width:480px;font-weight:300}
+.fl-ctas{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-items{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.ci{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text);transition:all 0.25s}
+.ci:hover{border-color:rgba(59,130,246,0.28);transform:translateX(4px)}
+.ci-icon{width:36px;height:36px;background:rgba(59,130,246,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;flex-shrink:0}
+.ci-label{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+.ci-val{font-size:0.88rem;color:var(--white);font-weight:600;margin-top:1px}
+.contact-card{background:var(--card);border:1px solid var(--border2);border-radius:24px;padding:40px;text-align:center}
+.contact-card h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--white);margin-bottom:10px;letter-spacing:-0.02em}
+.contact-card p{color:var(--muted2);font-size:0.9rem;line-height:1.7;margin-bottom:28px;font-weight:300}
+.cc-platforms{display:flex;gap:10px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
+.pl-badge{font-size:0.75rem;font-weight:700;padding:5px 14px;border-radius:8px;letter-spacing:0.04em}
+.pl-upwork{background:rgba(20,191,98,0.12);color:#14bf62;border:1px solid rgba(20,191,98,0.2)}
+.pl-fiverr{background:rgba(29,191,115,0.12);color:#1dbf73;border:1px solid rgba(29,191,115,0.2)}
+.pl-khamsat{background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.2)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 48px;text-align:center;position:relative;z-index:1}
+footer p{font-size:0.82rem;color:var(--muted)}
+footer a{color:var(--a1);text-decoration:none}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.v{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.08s}.rd2{transition-delay:.16s}.rd3{transition-delay:.24s}.rd4{transition-delay:.32s}.rd5{transition-delay:.40s}
+
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-stats-block{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .fl-banner{flex-direction:column}
+}
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links li:not(:last-child){display:none}
+  .section-wrap{padding:80px 20px}
+  #hero{padding:120px 20px 80px}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  footer{padding:24px 20px}
+  .sec-divider{margin:0 20px}
+  .fl-banner{padding:28px 24px}
+}
+@media(max-width:480px){.skills-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cg"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Ahmed<span>.</span>dev</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#why">Why Me</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <div class="nav-avail">
+        <div class="pulse-dot"></div>
+        Available
+      </div>
+    </li>
+    <li><a href="mailto:abdellatifahmed242@gmail.com" class="nav-links a nav-hire btn" style="padding:7px 18px;font-size:0.8rem">Hire Me →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="position:relative;z-index:1">
+  <div class="hero-grid" style="max-width:1280px;margin:0 auto">
+    <div>
+      <div class="hero-eyebrow">Shopify Developer · Egypt</div>
+      <h1 class="hero-name">Ahmed<br><em>Abdellatif</em></h1>
+      <div class="hero-title-pill">
+        <span style="color:var(--a3)">⚡</span>
+        UI/UX &amp; E-commerce Optimization Specialist
+      </div>
+      <p class="hero-desc">I build Shopify stores that load fast, look great, and convert visitors into buyers. From scratch or from slow — I fix it and scale it.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="https://wa.me/201119677439" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+        <a href="mailto:abdellatifahmed242@gmail.com" class="btn btn-ghost">Get a Quote</a>
+      </div>
+    </div>
+    <div class="hero-stats-block reveal">
+      <div class="hero-stat-row">
+        <div>
+          <div class="hsr-label">Live Stores Built</div>
+          <div class="hsr-bar"><div class="hsr-bar-fill" style="width:100%" id="b1"></div></div>
+        </div>
+        <div class="hsr-val">10<span>+</span></div>
+      </div>
+      <div class="hero-stat-row">
+        <div>
+          <div class="hsr-label">Load Speed Achieved</div>
+          <div class="hsr-bar"><div class="hsr-bar-fill" style="width:25%" id="b2"></div></div>
+        </div>
+        <div class="hsr-val">~2<span>s</span></div>
+      </div>
+      <div class="hero-stat-row">
+        <div>
+          <div class="hsr-label">Speed Improvement</div>
+          <div class="hsr-bar"><div class="hsr-bar-fill" style="width:75%" id="b3"></div></div>
+        </div>
+        <div class="hsr-val">75<span>%</span></div>
+      </div>
+      <div class="hero-stat-row">
+        <div>
+          <div class="hsr-label">Years Active</div>
+          <div class="hsr-bar"><div class="hsr-bar-fill" style="width:30%" id="b4"></div></div>
+        </div>
+        <div class="hsr-val">2<span>+</span></div>
+      </div>
+      <div class="hero-badge-row">
+        <span class="hbadge b1">Kalles Expert</span>
+        <span class="hbadge b2">UI/UX</span>
+        <span class="hbadge b3">Performance</span>
+        <span class="hbadge b4">Conversion</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- PROJECTS -->
+<div class="section-wrap" id="projects">
+  <div class="sec-label">Portfolio</div>
+  <h2 class="sec-title">Selected Projects</h2>
+  <p class="sec-desc">10+ live stores built and optimized — across fashion, modest wear, accessories, and lifestyle.</p>
+
+  <div class="projects-grid">
+
+    <!-- Hey Boutique -->
+    <div class="pcard reveal pt-pink">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">heybotique.myshopify.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://heybotique.myshopify.com/" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">🛍️ Fashion Boutique</div>
+        <div class="pcard-name">Hey Boutique</div>
+        <p class="pcard-desc">Full UI redesign with Kalles theme customization and optimized product pages.</p>
+        <div class="pcard-chips"><span class="chip">Kalles Theme</span><span class="chip">UI/UX</span><span class="chip">Fashion</span></div>
+      </div>
+    </div>
+
+    <!-- Alia Hijab -->
+    <div class="pcard reveal rd1 pt-gold">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">aliahijab.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://aliahijab.com/" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">🧕 Modest Fashion</div>
+        <div class="pcard-name">Alia Hijab</div>
+        <p class="pcard-desc">Elegant modest fashion store with warm design and conversion-focused layout.</p>
+        <div class="pcard-chips"><span class="chip">Kalles</span><span class="chip">Conversion</span><span class="chip">Modest Wear</span></div>
+      </div>
+    </div>
+
+    <!-- Oshe -->
+    <div class="pcard reveal rd2 pt-teal">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">oshestor.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://oshestor.com" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">🌊 Lifestyle</div>
+        <div class="pcard-name">Oshe</div>
+        <p class="pcard-desc">Performance-optimized lifestyle brand with mobile-first shopping experience.</p>
+        <div class="pcard-chips"><span class="chip">Performance</span><span class="chip">Mobile-First</span></div>
+      </div>
+    </div>
+
+    <!-- Monaliza -->
+    <div class="pcard reveal pt-purple">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">monaliz-a.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://monaliz-a.com" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">✨ Fashion</div>
+        <div class="pcard-name">Monaliza</div>
+        <p class="pcard-desc">Refined fashion brand with elegant product presentation and fast collections.</p>
+        <div class="pcard-chips"><span class="chip">Kalles</span><span class="chip">UI/UX</span><span class="chip">Speed Opt.</span></div>
+      </div>
+    </div>
+
+    <!-- Redaa -->
+    <div class="pcard reveal rd1 pt-sky">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">redaa-eg.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://redaa-eg.com" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">👗 Women's Fashion</div>
+        <div class="pcard-name">Redaa</div>
+        <p class="pcard-desc">Egyptian fashion store with structured product system and clean UI design.</p>
+        <div class="pcard-chips"><span class="chip">Egypt Market</span><span class="chip">Collections</span></div>
+      </div>
+    </div>
+
+    <!-- Hoopoo -->
+    <div class="pcard reveal rd2 pt-amber">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">hoopooeg.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://www.hoopooeg.com" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">🎁 Accessories</div>
+        <div class="pcard-name">Hoopoo</div>
+        <p class="pcard-desc">Vibrant accessories brand with bold visuals and fast product discovery flow.</p>
+        <div class="pcard-chips"><span class="chip">Performance</span><span class="chip">Accessories</span></div>
+      </div>
+    </div>
+
+    <!-- Pernov -->
+    <div class="pcard reveal pt-emerald">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">pernov-a.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://pernov-a.com" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">🌿 Lifestyle</div>
+        <div class="pcard-name">Pernov</div>
+        <p class="pcard-desc">Clean lifestyle brand with smooth UX and speed-optimized Kalles setup.</p>
+        <div class="pcard-chips"><span class="chip">Kalles</span><span class="chip">Speed Opt.</span></div>
+      </div>
+    </div>
+
+    <!-- Yodiena Fashion -->
+    <div class="pcard reveal rd1 pt-rose">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">yodienafashion.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://www.yodienafashion.com/" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">👘 Fashion</div>
+        <div class="pcard-name">Yodiena Fashion</div>
+        <p class="pcard-desc">Fashion store with Kalles theme customization and full Egyptian market setup.</p>
+        <div class="pcard-chips"><span class="chip">Kalles</span><span class="chip">Egypt Market</span></div>
+      </div>
+    </div>
+
+    <!-- Motiva -->
+    <div class="pcard reveal rd2 pt-indigo">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">motivastores.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://motivastores.com/" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">🏪 Multi-category</div>
+        <div class="pcard-name">Motiva</div>
+        <p class="pcard-desc">Multi-product store with performance optimization and structured navigation.</p>
+        <div class="pcard-chips"><span class="chip">Kalles</span><span class="chip">Performance</span></div>
+      </div>
+    </div>
+
+    <!-- Melora -->
+    <div class="pcard reveal pt-orange" style="grid-column:span 1">
+      <div class="pcard-preview">
+        <div class="pbrowser">
+          <div class="pbar"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div><div class="purl">meloraeg.com</div></div>
+          <div class="pscreen"><div class="ps-nav"></div><div class="ps-hero"></div><div class="ps-grid"><div class="ps-cell"></div><div class="ps-cell"></div><div class="ps-cell"></div></div></div>
+        </div>
+        <div class="pcard-overlay">
+          <a href="https://meloraeg.com/" target="_blank" class="ov-btn">↗ Visit Store</a>
+          <div class="ov-tag">Live Shopify Store</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">🌸 Fashion</div>
+        <div class="pcard-name">Melora</div>
+        <p class="pcard-desc">Egyptian fashion brand with clean UI, fast loading, and smooth collection pages.</p>
+        <div class="pcard-chips"><span class="chip">Kalles</span><span class="chip">UI/UX</span><span class="chip">Egypt</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="sec-divider"></div>
+
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <div class="sec-label">Expertise</div>
+  <h2 class="sec-title">What I Do</h2>
+  <p class="sec-desc">Every layer of Shopify — from setup to speed optimization to conversion design.</p>
+
+  <div class="skills-grid">
+    <div class="sk-card reveal">
+      <div class="sk-icon">🛒</div>
+      <div class="sk-name">Shopify Development</div>
+      <p class="sk-desc">Full store builds from scratch — themes, sections, collections, apps, and product systems.</p>
+      <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-bottom:5px"><span>Proficiency</span><span>95%</span></div>
+      <div class="sk-bar"><div class="sk-bar-fill" style="width:95%"></div></div>
+    </div>
+    <div class="sk-card reveal rd1">
+      <div class="sk-icon">🎨</div>
+      <div class="sk-name">Kalles Theme</div>
+      <p class="sk-desc">Deep customization: layouts, sections, typography, product pages, component-level edits.</p>
+      <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-bottom:5px"><span>Proficiency</span><span>93%</span></div>
+      <div class="sk-bar"><div class="sk-bar-fill" style="width:93%"></div></div>
+    </div>
+    <div class="sk-card reveal rd2">
+      <div class="sk-icon">⚡</div>
+      <div class="sk-name">Performance Optimization</div>
+      <p class="sk-desc">Reduced load times from 7–8s → under 2s. Script audits, lazy loading, render optimization.</p>
+      <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-bottom:5px"><span>Proficiency</span><span>90%</span></div>
+      <div class="sk-bar"><div class="sk-bar-fill" style="width:90%"></div></div>
+    </div>
+    <div class="sk-card reveal rd3">
+      <div class="sk-icon">📱</div>
+      <div class="sk-name">UI/UX Design</div>
+      <p class="sk-desc">Mobile-first customer journeys — from homepage to checkout — designed to convert.</p>
+      <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-bottom:5px"><span>Proficiency</span><span>88%</span></div>
+      <div class="sk-bar"><div class="sk-bar-fill" style="width:88%"></div></div>
+    </div>
+    <div class="sk-card reveal rd4">
+      <div class="sk-icon">📈</div>
+      <div class="sk-name">Conversion Optimization</div>
+      <p class="sk-desc">Structuring CTAs, product pages, and checkout flows that turn browsers into buyers.</p>
+      <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-bottom:5px"><span>Proficiency</span><span>85%</span></div>
+      <div class="sk-bar"><div class="sk-bar-fill" style="width:85%"></div></div>
+    </div>
+    <div class="sk-card reveal rd5">
+      <div class="sk-icon">🗂️</div>
+      <div class="sk-name">Store Setup & Management</div>
+      <p class="sk-desc">Full store setup: products, collections, pricing, navigation, integrations, and apps.</p>
+      <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-bottom:5px"><span>Proficiency</span><span>93%</span></div>
+      <div class="sk-bar"><div class="sk-bar-fill" style="width:93%"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-divider"></div>
+
+<!-- WHY ME -->
+<div class="section-wrap" id="why">
+  <div class="sec-label">Why Hire Me</div>
+  <h2 class="sec-title">What Makes Me Different</h2>
+  <p class="sec-desc">Not just code — results you can measure. Here's what clients actually get.</p>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon-wrap wi-green">⚡</div>
+      <div class="why-text">
+        <h4>Proven Speed Results</h4>
+        <p>I don't just promise fast stores — I've taken real stores from 7–8 seconds down to under 2 seconds. That's a 75% improvement that directly boosts SEO and conversions.</p>
+      </div>
+    </div>
+    <div class="why-card reveal rd1">
+      <div class="why-icon-wrap wi-blue">🎯</div>
+      <div class="why-text">
+        <h4>Kalles Theme Specialist</h4>
+        <p>Most developers use Kalles as-is. I go deep: sections, liquid code, custom layouts — every detail tailored to the brand, not just the default template.</p>
+      </div>
+    </div>
+    <div class="why-card reveal rd2">
+      <div class="why-icon-wrap wi-purple">🛒</div>
+      <div class="why-text">
+        <h4>Conversion-First Thinking</h4>
+        <p>Every page I build is designed around one goal: getting the customer to buy. Product pages, navigation, CTAs — all structured to remove friction and increase sales.</p>
+      </div>
+    </div>
+    <div class="why-card reveal rd3">
+      <div class="why-icon-wrap wi-amber">🤝</div>
+      <div class="why-text">
+        <h4>10+ Live Stores Delivered</h4>
+        <p>Real track record across fashion, accessories, lifestyle, and more — with live URLs you can visit right now. No mockups. No fake projects. All real.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-divider"></div>
+
+<!-- FREELANCE BANNER -->
+<div class="section-wrap">
+  <div class="fl-banner reveal">
+    <div>
+      <h3>Ready to Work on Upwork, Fiverr & Khamsat</h3>
+      <p>Looking for a reliable Shopify developer? I'm actively taking new projects. Fast turnaround, clean communication, and stores that actually perform. Let's get to work.</p>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <span class="pl-badge pl-upwork">✓ Upwork</span>
+        <span class="pl-badge pl-fiverr">✓ Fiverr</span>
+        <span class="pl-badge pl-khamsat">✓ Khamsat</span>
+        <span class="pl-badge" style="background:rgba(59,130,246,0.12);color:#60a5fa;border:1px solid rgba(59,130,246,0.2)">✓ Direct</span>
+      </div>
+    </div>
+    <div class="fl-ctas">
+      <a href="mailto:abdellatifahmed242@gmail.com" class="btn btn-primary" style="white-space:nowrap">📧 Email Me</a>
+      <a href="https://wa.me/201119677439" target="_blank" class="btn btn-wa" style="white-space:nowrap">💬 WhatsApp Now</a>
+    </div>
+  </div>
+</div>
+
+<div class="sec-divider"></div>
+
+<!-- CONTACT -->
+<div class="section-wrap" id="contact" style="padding-bottom:140px">
+  <div class="contact-grid">
+    <div>
+      <div class="sec-label">Contact</div>
+      <h2 class="sec-title">Let's Build<br>Something Great</h2>
+      <p style="color:var(--muted2);font-size:0.95rem;line-height:1.7;margin-bottom:8px;font-weight:300;max-width:400px">Got a store that needs fixing, building, or speeding up? Send me a message and I'll get back to you fast.</p>
+      <div class="contact-items">
+        <a href="mailto:abdellatifahmed242@gmail.com" class="ci">
+          <div class="ci-icon">📧</div>
+          <div><div class="ci-label">Email</div><div class="ci-val">abdellatifahmed242@gmail.com</div></div>
+        </a>
+        <a href="https://wa.me/201119677439" target="_blank" class="ci">
+          <div class="ci-icon">💬</div>
+          <div><div class="ci-label">WhatsApp</div><div class="ci-val">011-1967-7439</div></div>
+        </a>
+        <a href="tel:01017161439" class="ci">
+          <div class="ci-icon">📞</div>
+          <div><div class="ci-label">Phone</div><div class="ci-val">010-1716-1439</div></div>
+        </a>
+        <div class="ci" style="cursor:default">
+          <div class="ci-icon">📍</div>
+          <div><div class="ci-label">Location</div><div class="ci-val">Egypt — Available Remotely Worldwide</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-card reveal">
+      <div style="font-size:2.5rem;margin-bottom:16px">🚀</div>
+      <h3>Start a Project Today</h3>
+      <p>Whether you need a full store build, a slow site fixed, or a Kalles theme customized — I'll analyze your needs and deliver fast.</p>
+      <div class="cc-platforms">
+        <span class="pl-badge pl-upwork">Upwork</span>
+        <span class="pl-badge pl-fiverr">Fiverr</span>
+        <span class="pl-badge pl-khamsat">Khamsat</span>
+      </div>
+      <a href="mailto:abdellatifahmed242@gmail.com" class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.95rem;padding:15px">
+        Send Me a Message →
+      </a>
+      <div style="margin-top:14px">
+        <a href="https://wa.me/201119677439" target="_blank" class="btn btn-wa" style="width:100%;justify-content:center;font-size:0.92rem;padding:13px">
+          💬 Message on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong style="color:var(--text)">Ahmed Abdellatif</strong> · Shopify Developer · Egypt · <a href="mailto:abdellatifahmed242@gmail.com">abdellatifahmed242@gmail.com</a></p>
+</footer>
+
+<script>
+document.addEventListener('mousemove',e=>{
+  const cg=document.getElementById('cg');
+  cg.style.left=e.clientX+'px';
+  cg.style.top=e.clientY+'px';
+});
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add('v');
+      obs.unobserve(en.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.querySelectorAll('.sk-bar-fill,.hsr-bar-fill').forEach(b=>b.classList.add('go'));
+      barObs.unobserve(en.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.sk-card,.hero-stats-block').forEach(c=>barObs.observe(c));
+
+const navLinks=document.querySelectorAll('.nav-links a:not(.nav-hire)');
+const sections=document.querySelectorAll('[id]');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id});
+  navLinks.forEach(a=>{
+    const clean=a.getAttribute('href')?.replace('#','');
+    a.style.color=clean===cur?'var(--white)':'';
+  });
+},{passive:true});
+</script>
+</body>
+</html>
